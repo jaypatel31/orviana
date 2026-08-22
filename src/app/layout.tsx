@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,10 +20,58 @@ const cormorant = Cormorant_Garamond({
   weight: ["500", "600"],
 });
 
+const description =
+  "Luxury-inspired fashion jewellery, thoughtfully curated: earrings, bracelets, bangles, kada, and sets. Wear Your Spark. Own Your Style.";
+
 export const metadata: Metadata = {
-  title: "Orviana Jewels",
-  description:
-    "Luxury-inspired fashion jewellery, thoughtfully curated. Wear Your Spark. Own Your Style.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Orviana Jewels — Fashion Jewellery, Earrings, Bracelets & Bangles",
+    template: "%s | Orviana Jewels",
+  },
+  description,
+  keywords: [
+    "Orviana Jewels",
+    "fashion jewellery",
+    "earrings",
+    "bracelets",
+    "bangles",
+    "kada",
+    "anti tarnish jewellery",
+    "cat's eye earrings",
+    "tulip bracelet",
+  ],
+  authors: [{ name: "Orviana Jewels" }],
+  category: "shopping",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Orviana Jewels",
+    title: "Orviana Jewels — Fashion Jewellery, Earrings, Bracelets & Bangles",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Orviana Jewels — Fashion Jewellery, Earrings, Bracelets & Bangles",
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

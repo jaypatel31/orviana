@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -6,6 +7,19 @@ import {
   formatINR,
   type Category,
 } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: "The Collection",
+  description:
+    "Shop the full Orviana Jewels collection: cat's-eye earrings, tulip bracelets, anti-tarnish bangles & kada, and matching sets.",
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "The Collection | Orviana Jewels",
+    description:
+      "Shop the full Orviana Jewels collection: cat's-eye earrings, tulip bracelets, anti-tarnish bangles & kada, and matching sets.",
+    url: "/products",
+  },
+};
 
 const categoryOrder: Category[] = [
   "earrings",

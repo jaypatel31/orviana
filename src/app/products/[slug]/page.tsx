@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,9 +8,39 @@ import {
   getProductBySlug,
   formatINR,
 } from "@/lib/products";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) return {};
+
+  const imageUrl = `/products/${encodeURIComponent(product.images[0])}`;
+  return {
+    title: product.name,
+    description: product.description,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      title: `${product.name} | Orviana Jewels`,
+      description: product.description,
+      url: `/products/${product.slug}`,
+      images: [{ url: imageUrl }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | Orviana Jewels`,
+      description: product.description,
+      images: [imageUrl],
+    },
+  };
 }
 
 export default async function ProductDetailPage({
@@ -21,7 +52,31 @@ export default async function ProductDetailPage({
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    category: categoryLabels[product.category],
+    image: product.images.map(
+      (image) => `${SITE_URL}/products/${encodeURIComponent(image)}`,
+    ),
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: product.priceINR,
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/products/${product.slug}`,
+    },
+  };
+
   return (
+    <>
+      {/* eslint-disable-next-line react/no-danger */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     <div className="min-h-[calc(100dvh-4rem)] bg-zinc-950 px-6 py-16 text-zinc-50 sm:px-10">
       <div className="mx-auto max-w-5xl">
         <Link
@@ -71,5 +126,6 @@ export default async function ProductDetailPage({
         </div>
       </div>
     </div>
+    </>
   );
 }
