@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import InstagramIcon from "./InstagramIcon";
+import { INSTAGRAM_URL } from "@/lib/site";
 
 export default function SiteHeader() {
   return (
@@ -19,12 +21,21 @@ export default function SiteHeader() {
           />
           <span className="font-display text-lg text-zinc-50">Orviana</span>
         </Link>
-        <nav aria-label="Primary">
+        <nav aria-label="Primary" className="flex items-center gap-6">
           <Link
             href="/products"
             className="inline-block rounded-sm py-2 text-sm text-zinc-300 transition-colors hover:text-zinc-50 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
           >
             Collection
+          </Link>
+          <Link
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Orviana Jewels on Instagram"
+            className="inline-flex rounded-sm p-2 text-zinc-300 transition-colors hover:text-amber-300 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
+          >
+            <InstagramIcon />
           </Link>
         </nav>
       </div>

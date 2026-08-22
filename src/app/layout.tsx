@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, INSTAGRAM_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -74,6 +74,15 @@ export const viewport: Viewport = {
   themeColor: "#09090b",
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Orviana Jewels",
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/logo-icon.webp`,
+  sameAs: [INSTAGRAM_URL],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -81,6 +90,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {/* eslint-disable-next-line react/no-danger */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <div
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{

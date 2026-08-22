@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/lib/products";
+import { INSTAGRAM_URL } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
+import InstagramIcon from "@/components/InstagramIcon";
 
 const heroSlides: HeroSlide[] = [
   {
@@ -201,6 +203,15 @@ export default function Home() {
               className="inline-block py-2 transition-colors hover:text-zinc-50"
             >
               Collection
+            </Link>
+            <Link
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Orviana Jewels on Instagram"
+              className="inline-flex p-2 transition-colors hover:text-amber-300"
+            >
+              <InstagramIcon />
             </Link>
           </nav>
           <p className="text-xs text-zinc-400">
