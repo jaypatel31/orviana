@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
+
+export const metadata: Metadata = {
+  title: "Orviana Jewels",
+  description:
+    "Luxury-inspired fashion jewellery, thoughtfully curated. Wear Your Spark. Own Your Style.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        <div
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: `<!--
+THESIS: refuses the flat "hero split + static bento grid" every jewelry
+site ships; the split hero gets jeweler's-case framing and the gallery
+becomes a horizontal display case, not a scroll-past grid.
+OWN-WORLD: black ground, warm gold (amber-400/300/200) as sole accent,
+Cormorant Garamond display over Geist body, real macro photography only,
+rounded-lg cards, full-pill CTAs.
+STORY: visitor meets one signature piece held under gold light beside
+the promise and one action, then slides by hand through a case of
+curated pieces, ending ready to shop.
+FIRST VIEWPORT: asymmetric split retained (text ~5/12, photo ~7/12);
+photo now framed as a case panel (vignette, corner brackets, gold ring)
+instead of full-bleed; tighter headline; new tactile CTA.
+FORM: candidate 4 of 7 grounded structures (asymmetric split hero +
+horizontal-scroll case gallery), assigned index 4, seed key 086a6aa0;
+six dealt challengers (kiosk print, Du Bois data portraits, particle
+detector, variable-font specimen, sleeping-city fold, color-chord
+canopy) don't carry jewelry-gifting clarity when fused; grounded
+structure stands.
+FINISH: unreviewed and undocumented is unfinished; this build ends
+with the finish review, the verdict, and DESIGN.md.
+-->`,
+          }}
+        />
+        <SiteHeader />
+        <main className="flex flex-1 flex-col">{children}</main>
+      </body>
+    </html>
+  );
+}
